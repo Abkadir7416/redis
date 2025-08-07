@@ -1,0 +1,54 @@
+1.Run anyone command for this on terminal/cmd:
+docker run --name redis -p 6379:6379 -d redis
+
+docker run --name redis-stack -p 6379:6379 -p 8001:8001 -d redis/redis-stack:latest
+
+final:
+docker run -d --name redis-stack -p 6379:6379 -p 8001:8001 redis/redis-stack:latest
+
+run command:
+docker ps, to check how many images are running on docker desktop.
+
+Note: make sure redis-stack is running inside docker's container section, if not start it.
+
+2.open docket desktop to watch image are running or not.
+
+3.open browser and run localhost:8001, it will open Redis insight (GUI-client) for redis to watch key-value pairs.
+
+4. run command:
+docker exec -it <image-id> bash,
+to run redis command inside terminal.
+
+after that run command:
+redis-cli ping
+>pong
+
+redis-cli + enter, to enter inside cli terminal.
+
+=========  commands  =================  
+    > SET bike:1 Deimos
+    OK
+    > GET bike:1
+    "Deimos"
+
+------------
+
+    > mset bike:1 "Deimos" bike:2 "Ares" bike:3 "Vanth"
+    OK
+    > mget bike:1 bike:2 bike:3
+    1) "Deimos"
+    2) "Ares"
+    3) "Vanth"
+
+
+
+
+
+
+
+
+
+
+
+
+
